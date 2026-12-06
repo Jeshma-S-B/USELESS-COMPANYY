@@ -21,7 +21,9 @@ useless/
 ```
 
 ### Product Photo Mapping (`/images`)
+
 Place the product photos in `images/` with these filenames (missing files cleanly show *"Photo coming soon (it's useless anyway)"*):
+
 - `silence.png` — Bottled Silence
 - `umbrella.png` — Invisible Umbrella *(rendered at 25% opacity with dashed outline)*
 - `air.png` — Premium Air (Small Batch)
@@ -50,25 +52,32 @@ After checkout and any unboxing reveals, the receipt/prize flow offers a respons
 Because the site uses static HTML, CSS, and JS with zero build step, you can run it locally in seconds:
 
 ### Option 1: `npm run dev`
+
 ```bash
 npm run dev
 ```
+
 Then open `http://localhost:5500` (opens automatically).
 
 ### Option 2: Python Built-in Server (Recommended)
+
 ```bash
 # Inside the project folder
 python -m http.server 5500 --bind 127.0.0.1
 ```
+
 Then open `http://localhost:5500` in your browser.
 
 ### Option 3: Node.js (`npx serve`)
+
 ```bash
 npx serve . -p 5500
 ```
+
 Then open `http://localhost:5500`.
 
 ### Option 4: VS Code Live Server
+
 Right-click `index.html` → **Open with Live Server**.
 
 ---
@@ -76,14 +85,17 @@ Right-click `index.html` → **Open with Live Server**.
 ## Deploy
 
 ### Vercel
+
 1. Install Vercel CLI (`npm i -g vercel`) or connect the repo at [vercel.com](https://vercel.com).
 2. Run `vercel` inside the project root (Framework Preset: **Other**, Build Command: *none*, Output Directory: `.`).
 
 ### Netlify
+
 1. Drag and drop the project folder onto [app.netlify.com/drop](https://app.netlify.com/drop), **or**
 2. Connect the repository with Build Command: *empty* and Publish Directory: `.`.
 
 ### GitHub Pages
+
 1. Push `index.html`, `style.css`, `script.js`, and docs to a GitHub repository.
 2. Go to **Settings → Pages → Build and deployment**.
 3. Select **Deploy from a branch**, pick `main` and `/ (root)`, then save.
