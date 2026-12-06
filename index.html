@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USELESS COMPANY — Needless Since 2026</title>
+  <meta name="description" content="Welcome to USELESS COMPANY's Signature Collection: Bottled Silence, Invisible Umbrella, Premium Air and The Dry Pen (Signature Edition). Innovative, exclusive, beautifully presented and aggressively overpriced." />
+  <meta name="theme-color" content="#FFF4E0" />
+  <meta property="og:site_name" content="USELESS COMPANY" />
+  <meta property="og:title" content="USELESS COMPANY — Needless Since 2026" />
+  <meta property="og:description" content="USELESS COMPANY: innovative, exclusive and entirely pointless. Beautifully presented, aggressively overpriced." />
+  <meta property="og:type" content="website" />
+
+  <!-- Dynamic SVG Favicon (swapped on tab visibility change) -->
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23FFC83D' stroke='%231F1B3A' stroke-width='5'/%3E%3Ccircle cx='22' cy='26' r='3.5' fill='%231F1B3A'/%3E%3Ccircle cx='42' cy='26' r='3.5' fill='%231F1B3A'/%3E%3Cpath d='M20 39 Q32 49 44 39' fill='none' stroke='%231F1B3A' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fixed Full-Screen Background Canvas: "The Floating Pile of Useless Things" -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Desktop Custom Cursor ("The Nothing Cursor") -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <div class="cursor-ring"></div>
+    <div id="cursor-bubble" class="cursor-bubble">you (unnecessarily)</div>
+  </div>
+  <div id="cursor-trail-layer" class="cursor-trail-layer" aria-hidden="true"></div>
+  <div id="tap-ripple-layer" class="tap-ripple-layer" aria-hidden="true"></div>
+
+  <!-- Fake Loader Curtain (<3s, skippable) -->
+  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading nothing">
+    <div class="loader-card">
+      <div class="loader-badge">USELESS COMPANY · EST. 2026</div>
+      <div class="loader-logo" aria-hidden="true">∅</div>
+      <p id="loader-text" class="loader-text">Loading nothing… 1%</p>
+      <div class="loader-bar-track" aria-hidden="true">
+        <div id="loader-bar-fill" class="loader-bar-fill"></div>
+      </div>
+      <button id="skip-loader-btn" class="btn btn-secondary btn-sm" type="button">
+        Skip Nothing →
+      </button>
+    </div>
+  </div>
+
+  <!-- Fixed HUD: Collapsible "Hide & Pop" Usefulness Meter + Wasted Time -->
+  <aside class="hud-widgets" aria-label="Session telemetry">
+    <div id="hud-panel" class="hud-panel" hidden>
+      <div class="usefulness-meter" role="region" aria-label="Usefulness Meter">
+        <div class="meter-header">
+          <span class="meter-title">USEFULNESS METER</span>
+          <div class="meter-header-right">
+            <span id="meter-percent" class="meter-percent">100%</span>
+            <button id="hud-close-btn" class="hud-hide-btn" type="button" aria-label="Hide usefulness meter">✕</button>
+          </div>
+        </div>
+        <div class="meter-track" aria-hidden="true">
+          <div id="meter-fill" class="meter-fill"></div>
+        </div>
+        <div id="meter-status" class="meter-status">Still productive…</div>
+      </div>
+
+      <div class="wasted-timer" role="status" aria-live="off">
+        <span class="timer-dot" aria-hidden="true"></span>
+        <span>You've wasted <strong id="wasted-seconds">0</strong>s here</span>
+        <span id="timer-milestone" class="timer-milestone" hidden></span>
+      </div>
+    </div>
+
+    <button id="hud-toggle-btn" class="hud-pill-btn" type="button" aria-expanded="false" aria-controls="hud-panel" aria-label="Toggle Usefulness Meter and Wasted Time" data-cursor="why though?">
+      <span class="timer-dot" aria-hidden="true"></span>
+      <span>∅ <strong id="hud-pill-percent">100%</strong> · <strong id="hud-pill-seconds">0</strong>s</span>
+      <span class="hud-pill-caret" aria-hidden="true">▴</span>
+    </button>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="#hero" class="brand-logo" data-cursor="why though?">
+        <span class="brand-emblem" aria-hidden="true">∅</span>
+        <span class="brand-text">USELESS COMPANY</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#collection" data-cursor="why though?">Collection</a></li>
+        <li><a href="#how-it-works" data-cursor="why though?">How It Works</a></li>
+        <li><a href="#reviews" data-cursor="why though?">Reviews</a></li>
+        <li><a href="#faq" data-cursor="why though?">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="cart-toggle-btn" class="cart-btn" type="button" aria-label="Open shopping cart" data-cursor="do it">
+          <svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M4 5h2l2.4 10.2a1.5 1.5 0 0 0 1.5 1.1h7.6a1.5 1.5 0 0 0 1.4-1.1L20.5 8H7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="20" r="1.6" fill="currentColor"/>
+            <circle cx="17.5" cy="20" r="1.6" fill="currentColor"/>
+          </svg>
+          <span id="cart-count" class="cart-count">0</span>
+        </button>
+
+        <button id="buy-nothing-btn" class="btn btn-primary btn-sm nav-cta" type="button" data-cursor="do it">
+          Buy Nothing
+        </button>
+
+        <button id="mobile-menu-btn" class="hamburger-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Animated Mobile Menu Drawer -->
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <ul class="mobile-nav-list">
+        <li><a href="#collection" class="mobile-nav-link">Collection</a></li>
+        <li><a href="#how-it-works" class="mobile-nav-link">How It Works</a></li>
+        <li><a href="#reviews" class="mobile-nav-link">Reviews</a></li>
+        <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+        <li>
+          <button id="mobile-buy-nothing" class="btn btn-primary btn-full" type="button">
+            Buy Nothing ($0.00)
+          </button>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1) HERO SECTION -->
+    <section id="hero" class="hero-section" data-bg-theme="cream">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="pill-tag">USELESS COMPANY · PARIS / NOWHERE</span>
+            <span class="handwritten-note">Needless since 2026!</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title" aria-label="Buy Something You Absolutely Do Not Need.">
+            Buy Something You Absolutely Do Not Need.
+          </h1>
+
+          <p class="hero-subtitle">
+            Welcome to Useless Company, home of our signature Bottled Silence, Invisible Umbrella, Premium Air and The Dry Pen (Signature Edition). Every product is completely unnecessary, beautifully presented and aggressively overpriced. Innovative. Exclusive. Entirely pointless. You'll want all of it anyway.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#collection" class="btn btn-primary btn-lg" data-cursor="do it">
+              Shop Uselessness
+              <span aria-hidden="true">→</span>
+            </a>
+            <div class="dodge-wrapper">
+              <button id="dont-click-btn" class="btn btn-secondary btn-lg" type="button" data-cursor="please don't">
+                Don't Click
+              </button>
+            </div>
+          </div>
+
+          <!-- Fake Award Badges -->
+          <div class="award-badges" aria-label="Prestigious non-awards">
+            <div class="award-badge">
+              <span class="award-icon" aria-hidden="true">🏆</span>
+              <div>
+                <strong>Winner</strong>
+                <span>Most Ignored Startup 2026</span>
+              </div>
+            </div>
+            <div class="award-badge">
+              <span class="award-icon" aria-hidden="true">∅</span>
+              <div>
+                <strong>ISO-0000 Certified</strong>
+                <span>100% Purpose-Free</span>
+              </div>
+            </div>
+            <div class="award-badge">
+              <span class="award-icon" aria-hidden="true">✦</span>
+              <div>
+                <strong>Sold Out Twice</strong>
+                <span>To Our Own Interns</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating hero collage featuring the four signature products -->
+        <div class="hero-collage" aria-hidden="true">
+          <figure class="polaroid-card polaroid-main" style="--polaroid-rot: -2.2deg;">
+            <span class="product-badge signature-badge">Signature Collection</span>
+            <span class="sticker-price">₹420</span>
+            <div class="photo-frame">
+              <img class="product-photo" src="images/silence.png" alt="Bottled Silence luxury glass vessel" width="400" height="300" loading="lazy" />
+              <div class="photo-placeholder" hidden>Photo coming soon (it's useless anyway)</div>
+            </div>
+            <figcaption class="polaroid-caption">Bottled Silence™</figcaption>
+          </figure>
+
+          <figure class="polaroid-card polaroid-mini polaroid-tl is-invisible-card" style="--polaroid-rot: -7deg;">
+            <span class="sticker-price">₹290</span>
+            <div class="photo-frame is-invisible-frame">
+              <img class="product-photo is-invisible-photo" src="images/umbrella.png" alt="Invisible Umbrella" width="400" height="300" loading="lazy" />
+              <div class="photo-placeholder" hidden>Photo coming soon (it's useless anyway)</div>
+            </div>
+            <figcaption class="polaroid-caption">Invisible Umbrella</figcaption>
+          </figure>
+
+          <figure class="polaroid-card polaroid-mini polaroid-tr" style="--polaroid-rot: 6.5deg;">
+            <span class="sticker-price">₹185</span>
+            <div class="photo-frame">
+              <img class="product-photo" src="images/air.png" alt="Premium Air (Small Batch)" width="400" height="300" loading="lazy" />
+              <div class="photo-placeholder" hidden>Photo coming soon (it's useless anyway)</div>
+            </div>
+            <figcaption class="polaroid-caption">Premium Air</figcaption>
+          </figure>
+
+          <figure class="polaroid-card polaroid-mini polaroid-br" style="--polaroid-rot: -4.5deg;">
+            <span class="sticker-price">₹349</span>
+            <div class="photo-frame">
+              <img class="product-photo" src="images/empty-pen.jpg" alt="Luxury pen that writes exactly nothing" width="400" height="300" loading="lazy" />
+              <div class="photo-placeholder" hidden>Photo coming soon (it's useless anyway)</div>
+            </div>
+            <figcaption class="polaroid-caption">The Dry Pen</figcaption>
+          </figure>
+
+          <div class="collage-sticker-note">
+            "Buy it. Regret it. Frame it."
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) MARQUEE STRIP -->
+    <section class="marquee-strip" aria-label="Press quotes">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>★ Signature Collection: Bottled Silence · Invisible Umbrella · Premium Air · The Dry Pen</span>
+          <span class="sep">∅</span>
+          <span>★ "USELESS COMPANY: innovative, exclusive, entirely pointless"</span>
+          <span class="sep">∅</span>
+          <span>★ "As ignored by Forbes"</span>
+          <span class="sep">∅</span>
+          <span>★ "Featured nowhere"</span>
+          <span class="sep">∅</span>
+          <span>★ "Loved by absolutely no one"</span>
+          <span class="sep">∅</span>
+          <span>★ "5-star disappointment"</span>
+          <span class="sep">∅</span>
+          <span>★ "Vogue called security"</span>
+          <span class="sep">∅</span>
+          <span>★ "An expensive sigh in retail form"</span>
+          <span class="sep">∅</span>
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <span>★ Signature Collection: Bottled Silence · Invisible Umbrella · Premium Air · The Dry Pen</span>
+          <span class="sep">∅</span>
+          <span>★ "USELESS COMPANY: innovative, exclusive, entirely pointless"</span>
+          <span class="sep">∅</span>
+          <span>★ "As ignored by Forbes"</span>
+          <span class="sep">∅</span>
+          <span>★ "Featured nowhere"</span>
+          <span class="sep">∅</span>
+          <span>★ "Loved by absolutely no one"</span>
+          <span class="sep">∅</span>
+          <span>★ "5-star disappointment"</span>
+          <span class="sep">∅</span>
+          <span>★ "Vogue called security"</span>
+          <span class="sep">∅</span>
+          <span>★ "An expensive sigh in retail form"</span>
+          <span class="sep">∅</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) THE COLLECTION -->
+    <section id="collection" class="collection-section section-pad" data-bg-theme="mint">
+      <div class="container">
+        <div class="section-header reveal-drop">
+          <span class="section-kicker">SIGNATURE COLLECTION / AUTUMN NEVER</span>
+          <h2 class="section-title">Objects of Pure, Unfiltered Pointlessness</h2>
+          <p class="section-subtitle">
+            Four absurdly premium signatures lead the collection. Browse More Useless Things for the rest of our regrettable archive.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-bar reveal-pop" role="tablist" aria-label="Filter collection by category">
+          <button class="filter-chip is-active" role="tab" aria-selected="true" data-filter="all" type="button" data-cursor="why though?">
+            All (13)
+          </button>
+          <button class="filter-chip filter-chip-mystery" role="tab" aria-selected="false" data-filter="mystery" type="button" data-cursor="feeling lucky?">
+            🎁 Mystery
+          </button>
+          <button class="filter-chip" role="tab" aria-selected="false" data-filter="air" type="button" data-cursor="why though?">
+            Air &amp; Nothing
+          </button>
+          <button class="filter-chip" role="tab" aria-selected="false" data-filter="footwear" type="button" data-cursor="why though?">
+            Footwear
+          </button>
+          <button class="filter-chip" role="tab" aria-selected="false" data-filter="stationery" type="button" data-cursor="why though?">
+            Stationery
+          </button>
+          <button class="filter-chip" role="tab" aria-selected="false" data-filter="gadgets" type="button" data-cursor="why though?">
+            Gadgets
+          </button>
+          <button class="filter-chip" role="tab" aria-selected="false" data-filter="home" type="button" data-cursor="why though?">
+            Home
+          </button>
+        </div>
+
+        <!-- Product Grid (populated cleanly by JS with inline chunky-sticker SVGs) -->
+        <div id="product-grid" class="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4) HOW IT WORKS -->
+    <section id="how-it-works" class="how-section section-pad" data-bg-theme="cream">
+      <div class="container">
+        <div class="section-header reveal-slide">
+          <span class="section-kicker">THE RITUAL</span>
+          <h2 class="section-title">How To Acquire Nothing in 4 Easy Steps</h2>
+          <p class="section-subtitle">
+            We engineered the world's least necessary supply chain. Watch our artisan paper plane navigate your poor financial decision.
+          </p>
+        </div>
+
+        <div class="journey-wrapper">
+          <!-- Animated SVG Path + Travelling Paper Plane -->
+          <svg id="journey-svg" class="journey-path-svg" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
+            <path id="journey-track" d="M 55 95 C 190 20, 290 165, 385 90 C 480 15, 580 165, 680 90 C 780 20, 870 155, 955 85" fill="none" stroke="#1F1B3A" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>
+            <g id="journey-plane" transform="translate(55, 95)">
+              <polygon points="-18,-10 22,0 -18,12 -10,1" fill="#FF6B4A" stroke="#1F1B3A" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="-10" y1="1" x2="22" y2="0" stroke="#1F1B3A" stroke-width="2.5"/>
+            </g>
+          </svg>
+
+          <div class="steps-grid">
+            <article class="step-card reveal-drop">
+              <div class="step-num">01</div>
+              <h3>Browse things you don't need</h3>
+              <p>Admire the crisp outlines. Whisper "Wait, that's actually kind of iconic" to your monitor.</p>
+            </article>
+
+            <article class="step-card reveal-drop">
+              <div class="step-num">02</div>
+              <h3>Convince yourself you do</h3>
+              <p>Justification takes 4 seconds: "It's conversation-starter art for my desk."</p>
+            </article>
+
+            <article class="step-card reveal-drop">
+              <div class="step-num">03</div>
+              <h3>Receive (eventually, maybe)</h3>
+              <p>Our courier walks briskly in the opposite direction before mailing a velvet box of air.</p>
+            </article>
+
+            <article class="step-card reveal-drop">
+              <div class="step-num">04</div>
+              <h3>Feel exclusive</h3>
+              <p>Congratulations. You now own less than before, yet feel inexplicably superior.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) WHY BUY USELESS? -->
+    <section id="why-useless" class="stats-section section-pad" data-bg-theme="lilac">
+      <div class="container">
+        <div class="section-header reveal-pop">
+          <span class="section-kicker">UNVERIFIED METRICS</span>
+          <h2 class="section-title">Why Pay More for Less?</h2>
+          <p class="section-subtitle">
+            Because utility is for amateurs. Here is the cold, hard, peer-ignored data behind USELESS COMPANY.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card reveal-pop">
+            <div class="stat-value" data-count-target="99.9" data-count-decimals="1" data-count-suffix="%">99.9%</div>
+            <h3>of customers needed nothing</h3>
+            <p>The remaining 0.1% bought a gift for their sworn enemy.</p>
+          </article>
+
+          <article class="stat-card reveal-pop">
+            <div class="stat-value" data-count-target="0" data-count-decimals="0" data-count-suffix="">0</div>
+            <h3>problems solved</h3>
+            <p>We strictly refuse to fix, improve, or streamline your life.</p>
+          </article>
+
+          <article class="stat-card reveal-pop">
+            <div class="stat-value" data-count-infinity="true">∞</div>
+            <h3>unnecessary happiness</h3>
+            <p>Measured entirely in confused compliments from houseguests.</p>
+          </article>
+
+          <article class="stat-card reveal-pop">
+            <div class="stat-value" data-count-target="12" data-count-decimals="0" data-count-suffix="">12</div>
+            <h3>returns accepted (never)</h3>
+            <p>You knew what you weren't getting when you pressed checkout.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) REVIEWS CAROUSEL -->
+    <section id="reviews" class="reviews-section section-pad" data-bg-theme="cream">
+      <div class="container">
+        <div class="section-header reveal-slide">
+          <span class="section-kicker">UNSOLICITED PRAISE</span>
+          <h2 class="section-title">Disappointed, Yet Somehow Impressed</h2>
+          <p class="section-subtitle">
+            Real quotes from completely fictional billionaires, art critics, and sleep-deprived roommates.
+          </p>
+        </div>
+
+        <div id="reviews-carousel" class="carousel-shell reveal-pop" aria-roledescription="carousel" aria-label="Customer testimonials">
+          <div class="carousel-viewport">
+            <div id="carousel-track" class="carousel-track">
+              <article class="review-card">
+                <div class="review-rating" aria-label="Rated 5 out of 5 void symbols">∅ ∅ ∅ ∅ ∅</div>
+                <blockquote>"I opened the Bottled Silence at dinner and everyone stopped talking about crypto. Best ₹420 I ever burned."</blockquote>
+                <div class="review-author">
+                  <span class="author-avatar" aria-hidden="true">🧐</span>
+                  <div>
+                    <strong>Baron Von Pointless</strong>
+                    <span>Verified Non-User</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <div class="review-rating" aria-label="Rated 5 out of 5 void symbols">∅ ∅ ∅ ∅ ∅</div>
+                <blockquote>"My Invisible Umbrella kept me drenched in 100% pure rain. The breathability is frankly unmatched."</blockquote>
+                <div class="review-author">
+                  <span class="author-avatar" aria-hidden="true">🌧️</span>
+                  <div>
+                    <strong>Chloe Moist-Hair</strong>
+                    <span>Rain Enthusiast</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <div class="review-rating" aria-label="Rated 5 out of 5 void symbols">∅ ∅ ∅ ∅ ∅</div>
+                <blockquote>"The Pre-Knotted Earphones saved me 14 minutes of untangling just to pretend I'm busy on the subway."</blockquote>
+                <div class="review-author">
+                  <span class="author-avatar" aria-hidden="true">🎧</span>
+                  <div>
+                    <strong>Liam Overthink</strong>
+                    <span>Professional Commuter</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <div class="review-rating" aria-label="Rated 5 out of 5 void symbols">∅ ∅ ∅ ∅ ∅</div>
+                <blockquote>"The Already-Finished Notebook had no blank lines left. My contribution was to close it and feel instantly unproductive."</blockquote>
+                <div class="review-author">
+                  <span class="author-avatar" aria-hidden="true">📓</span>
+                  <div>
+                    <strong>Sienna Procrastinate</strong>
+                    <span>Aspiring Page-Fourer</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <div class="review-rating" aria-label="Rated 5 out of 5 void symbols">∅ ∅ ∅ ∅ ∅</div>
+                <blockquote>"The Pre-Torn Classic removed the suspense before I even opened it. An aggressively efficient read."</blockquote>
+                <div class="review-author">
+                  <span class="author-avatar" aria-hidden="true">📖</span>
+                  <div>
+                    <strong>Devon Cliffnote</strong>
+                    <span>Chapter Avoider</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button id="carousel-prev" class="btn btn-secondary btn-icon" type="button" aria-label="Previous review" data-cursor="do it">←</button>
+            <div id="carousel-dots" class="carousel-dots" role="tablist" aria-label="Review slides"></div>
+            <button id="carousel-next" class="btn btn-secondary btn-icon" type="button" aria-label="Next review" data-cursor="do it">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) FAQ ACCORDION -->
+    <section id="faq" class="faq-section section-pad" data-bg-theme="mint">
+      <div class="container faq-container">
+        <div class="section-header reveal-drop">
+          <span class="section-kicker">INTERROGATION</span>
+          <h2 class="section-title">Frequently Unasked Questions</h2>
+          <p class="section-subtitle">Everything you didn't need to know, answered with maximum arrogance.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item reveal-pop">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1" data-cursor="why though?">
+              <span>Can I return an item if it turns out to be useless?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a1" class="faq-answer" role="region" aria-labelledby="faq-q1" hidden>
+              <p>Return what? You didn't need it in the first place. If an item accidentally proves useful, please contact our legal team immediately so we can recall it.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal-pop">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2" data-cursor="why though?">
+              <span>How long does luxury shipping take?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a2" class="faq-answer" role="region" aria-labelledby="faq-q2" hidden>
+              <p>Between 3 business decades and never. For an extra $89, our courier will stand outside your building holding an empty box and whisper "exclusivity."</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal-pop">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3" data-cursor="why though?">
+              <span>Is the Bottled Silence actually refillable?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a3" class="faq-answer" role="region" aria-labelledby="faq-q3" hidden>
+              <p>Only if you sit in an awkward elevator at 3:00 AM with the lid off. Once it escapes, standard warranty converts into ambient room noise.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal-pop">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4" data-cursor="why though?">
+              <span>Why are the prices so absurdly high?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a4" class="faq-answer" role="region" aria-labelledby="faq-q4" hidden>
+              <p>If we sold a broken shoelace for $1, it's trash. If we sell it for $165 in Space Mono font with a thick outline, it's a <em>limited archival statement</em>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal-pop">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5" data-cursor="why though?">
+              <span>Do you offer student or bulk discounts?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a5" class="faq-answer" role="region" aria-labelledby="faq-q5" hidden>
+              <p>No, but if you buy two Lonely Socks, we guarantee they still won't match.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8) NEWSLETTER -->
+    <section id="newsletter" class="newsletter-section section-pad" data-bg-theme="lilac">
+      <div class="container">
+        <div class="newsletter-card reveal-pop">
+          <div class="newsletter-badge">ZERO SPAM · ZERO VALUE</div>
+          <h2>Subscribe to receive nothing, weekly.</h2>
+          <p>Join 04,812 connoisseurs waiting patiently for an email we will probably forget to write.</p>
+
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input
+              id="newsletter-email"
+              name="email"
+              type="email"
+              placeholder="connoisseur@pointless.luxury"
+              required
+              autocomplete="email"
+            />
+            <button type="submit" class="btn btn-primary" data-cursor="do it">
+              Send Me Nothing
+            </button>
+          </form>
+          <p id="newsletter-feedback" class="newsletter-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9) FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-wordmark">USELESS COMPANY</div>
+          <p class="footer-tagline">Needless since 2026.<br />Buy it. Regret it. Frame it.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#hero" data-cursor="why though?">Top</a>
+          <a href="#collection" data-cursor="why though?">Collection</a>
+          <a href="#how-it-works" data-cursor="why though?">The Ritual</a>
+          <a href="#reviews" data-cursor="why though?">Reviews</a>
+          <a href="#faq" data-cursor="why though?">FAQ</a>
+        </nav>
+
+        <div class="footer-backtop">
+          <button id="back-to-top-btn" class="btn btn-mustard" type="button" data-cursor="wheee!">
+            <svg id="rocket-plane" class="rocket-plane" viewBox="0 0 28 28" width="22" height="22" aria-hidden="true">
+              <polygon points="14,2 24,24 14,19 4,24" fill="#FF6B4A" stroke="#1F1B3A" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+            Back to top
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="legal-line">© 2026 USELESS COMPANY. All rights reserved. Nothing guaranteed.</p>
+        <p class="team-credit">Team: DESIGN CREW &nbsp;|&nbsp; Team ID: TEAM-26-0046</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+    <div class="drawer-header">
+      <h2 id="cart-drawer-title">Your Bag of Regrets</h2>
+      <button id="cart-close-btn" class="btn btn-secondary btn-icon" type="button" aria-label="Close shopping cart">✕</button>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="drawer-footer">
+      <div class="cart-total-row">
+        <span>Total Pointlessness</span>
+        <strong id="cart-total">₹0</strong>
+      </div>
+      <p class="cart-note">Complimentary gift wrapping in invisible cellophane.</p>
+      <button id="checkout-btn" class="btn btn-primary btn-full" type="button" data-cursor="do it">
+        Proceed to Inevitable Regret
+      </button>
+    </div>
+  </aside>
+
+  <!-- QUICK LOOK MODAL -->
+  <div id="quicklook-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ql-title" hidden>
+    <div class="modal-card quicklook-card">
+      <button id="ql-close-btn" class="modal-close btn btn-secondary btn-icon" type="button" aria-label="Close product details">✕</button>
+      <div class="ql-grid">
+        <div class="ql-art-box">
+          <span id="ql-badge" class="product-badge">Limited Edition</span>
+          <div id="ql-media" class="ql-photo-wrap photo-frame"></div>
+          <div id="ql-price" class="sticker-price ql-price">$0</div>
+        </div>
+        <div class="ql-info">
+          <span id="ql-category" class="section-kicker">CATEGORY</span>
+          <h2 id="ql-title">Product Title</h2>
+          <p id="ql-long-desc" class="ql-desc"></p>
+          <p id="ql-why-need" class="ql-why-need" hidden></p>
+
+          <div id="ql-specs" class="ql-specs">
+            <h3>Archival Specifications</h3>
+            <dl id="ql-specs-list"></dl>
+          </div>
+
+          <div id="ql-review-box" class="ql-review-box">
+            <span class="ql-review-label">Verified Non-Buyer Review</span>
+            <p id="ql-review"></p>
+          </div>
+
+          <button id="ql-add-btn" class="btn btn-primary btn-full" type="button" data-cursor="do it">
+            Add Unnecessarily to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT CONFIRMATION MODAL -->
+  <div id="checkout-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal-card checkout-card">
+      <button id="checkout-close-btn" class="modal-close btn btn-secondary btn-icon" type="button" aria-label="Close order confirmation">✕</button>
+      <div class="receipt-stamp">CONFIRMED · REGRET LOCKED</div>
+      <div class="checkout-icon" aria-hidden="true">🧾</div>
+      <h2 id="checkout-title">Receipt of Questionable Taste</h2>
+      <p id="checkout-message" class="checkout-message"></p>
+      <div id="checkout-receipt" class="checkout-receipt"></div>
+      <div class="checkout-actions">
+        <button id="checkout-primary-btn" class="btn btn-primary btn-full" type="button">
+          Get My Certificate 📜
+        </button>
+        <button id="checkout-done-btn" class="btn btn-secondary btn-full" type="button">
+          Close &amp; Frame This Moment
+        </button>
+      </div>
+    </div>
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- MYSTERY BOX UNBOXING MODAL -->
+  <div id="unboxing-modal" class="modal-overlay unboxing-overlay" role="dialog" aria-modal="true" aria-labelledby="unbox-title" hidden>
+    <div id="legendary-flash" class="legendary-flash" aria-hidden="true"></div>
+    <div class="modal-card unboxing-card">
+      <div class="unbox-topbar">
+        <span id="unbox-progress" class="pill-tag">BOX 1 OF 1</span>
+        <div class="unbox-top-actions">
+          <button id="unbox-skip-btn" class="btn btn-secondary btn-sm" type="button" hidden>
+            Skip Reveal →
+          </button>
+          <button id="unbox-close-btn" class="btn btn-secondary btn-icon" type="button" aria-label="Close unboxing modal" hidden>✕</button>
+        </div>
+      </div>
+
+      <h2 id="unbox-title" class="unbox-title">Unsealing Your Questionable Fate…</h2>
+
+      <!-- Stage 1: Shaking Box & Slot Strip -->
+      <div id="unbox-stage" class="unbox-stage">
+        <div id="unbox-crate" class="unbox-crate">
+          <div class="crate-lid">
+            <span class="crate-tape"></span>
+          </div>
+          <div class="crate-body">
+            <span class="crate-q">?</span>
+          </div>
+          <div id="unbox-burst" class="unbox-burst" aria-hidden="true"></div>
+        </div>
+
+        <div id="slot-machine" class="slot-machine" hidden aria-hidden="true">
+          <div class="slot-pointer">▼</div>
+          <div class="slot-viewport">
+            <div id="slot-track" class="slot-track"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 2: Prize Card -->
+      <div id="prize-card" class="prize-card" hidden>
+        <span id="prize-rarity" class="rarity-ribbon">COMMON</span>
+        <div id="prize-photo-wrap" class="photo-frame prize-photo-wrap"></div>
+        <h3 id="prize-name" class="prize-name"></h3>
+        <div class="prize-values">
+          <span class="prize-paid">Paid: ₹189</span>
+          <span id="prize-value" class="prize-market">Est. Value: ₹0</span>
+        </div>
+        <p id="prize-verdict" class="prize-verdict"></p>
+
+        <div class="prize-actions">
+          <button id="prize-next-btn" class="btn btn-primary btn-full" type="button" hidden>
+            Open Next Box
+          </button>
+          <button id="prize-keep-btn" class="btn btn-secondary" type="button">
+            Keep It
+          </button>
+          <button id="prize-another-btn" class="btn btn-mustard" type="button">
+            Open Another Box (₹189)
+          </button>
+          <button id="prize-cert-btn" class="btn btn-primary" type="button">
+            Get My Certificate 📜
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage 3: Multi-Box Summary -->
+      <div id="unbox-summary" class="unbox-summary" hidden>
+        <h3>Total Unboxed Regret Summary</h3>
+        <div id="summary-list" class="summary-list"></div>
+        <p id="summary-totals" class="summary-totals"></p>
+        <div class="prize-actions">
+          <button id="summary-another-btn" class="btn btn-mustard" type="button">
+            Open Another Box (₹189)
+          </button>
+          <button id="summary-cert-btn" class="btn btn-primary" type="button">
+            Get My Certificate 📜
+          </button>
+          <button id="summary-close-btn" class="btn btn-secondary" type="button">
+            Keep All &amp; Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE OF OFFICIAL USELESSNESS MODAL -->
+  <div id="certificate-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+    <div class="modal-card certificate-modal-card">
+      <button id="cert-close-btn" class="modal-close btn btn-secondary btn-icon" type="button" aria-label="Close certificate modal">✕</button>
+
+      <div class="cert-controls-header">
+        <span class="section-kicker">OFFICIAL ARCHIVAL DOCUMENT</span>
+        <h2 id="cert-modal-title">Claim Your Certificate of Official Uselessness</h2>
+
+        <div class="cert-name-row">
+          <label for="cert-name-input">Name for the certificate</label>
+          <input
+            id="cert-name-input"
+            type="text"
+            maxlength="30"
+            value="Valued Waster of Money"
+            placeholder="Enter your name (1–30 chars)"
+            autocomplete="name"
+          />
+          <p id="cert-name-error" class="cert-name-error" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <!-- Responsive Landscape A4 Preview Wrapper -->
+      <div class="cert-preview-shell">
+        <div id="cert-preview-scaler" class="cert-preview-scaler">
+          <article id="certificate-export-node" class="certificate-sheet" aria-label="Certificate preview">
+            <div class="cert-outer-border">
+              <div class="cert-inner-border">
+                <span class="cert-corner cert-tl" aria-hidden="true">∅</span>
+                <span class="cert-corner cert-tr" aria-hidden="true">∅</span>
+                <span class="cert-corner cert-bl" aria-hidden="true">∅</span>
+                <span class="cert-corner cert-br" aria-hidden="true">∅</span>
+
+                <header class="cert-head">
+                  <div class="cert-brand-pill">USELESS COMPANY · EST. 2026</div>
+                  <div class="cert-seal" aria-hidden="true">
+                    <span>USELESS CO.</span>
+                    <strong>APPROVED</strong>
+                    <span>★ ∅ ★</span>
+                  </div>
+                </header>
+
+                <h3 class="cert-title">Certificate of Official Uselessness</h3>
+
+                <p class="cert-lead">
+                  This is to certify that <strong id="cert-recipient-name" class="cert-recipient">Valued Waster of Money</strong> has successfully purchased things they did not need.
+                </p>
+
+                <div class="cert-body-grid">
+                  <div class="cert-items-box">
+                    <div class="cert-box-label">ACQUIRED POINTLESS ASSETS</div>
+                    <ul id="cert-items-list" class="cert-items-list"></ul>
+                  </div>
+
+                  <div class="cert-stats-box">
+                    <div class="cert-score-badge">
+                      <span>USELESSNESS SCORE</span>
+                      <strong id="cert-score">87/100</strong>
+                    </div>
+                    <p id="cert-roast" class="cert-roast"></p>
+                    <div class="cert-meta-lines">
+                      <div><span>TOTAL PAID:</span> <strong id="cert-total-paid">₹0</strong></div>
+                      <div><span>DATE &amp; TIME:</span> <strong id="cert-datetime"></strong></div>
+                      <div><span>CERTIFICATE NO:</span> <strong id="cert-number">UC-2026-0000</strong></div>
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="cert-foot">
+                  <div class="cert-sig-block">
+                    <span class="cert-signature">Head of Nothing, USELESS COMPANY</span>
+                    <span class="cert-sig-line">Authorized Non-Essential Officer</span>
+                  </div>
+                  <div class="cert-team-stamp">Team DESIGN CREW | TEAM-26-0046</div>
+                </footer>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="cert-download-actions">
+        <button id="download-png-btn" class="btn btn-primary" type="button">
+          Download PNG
+        </button>
+        <button id="download-pdf-btn" class="btn btn-mustard" type="button">
+          Download PDF (A4)
+        </button>
+        <button id="cert-done-btn" class="btn btn-secondary" type="button">
+          Close
+        </button>
+      </div>
+      <p id="cert-export-status" class="cert-export-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- CDN Libraries: GSAP + ScrollTrigger + html2canvas + jsPDF -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
