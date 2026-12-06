@@ -49,20 +49,26 @@ After checkout and any unboxing reveals, the receipt/prize flow offers a respons
 
 Because the site uses static HTML, CSS, and JS with zero build step, you can run it locally in seconds:
 
-### Option 1: Python Built-in Server (Recommended)
+### Option 1: `npm run dev`
+```bash
+npm run dev
+```
+Then open `http://localhost:5500` (opens automatically).
+
+### Option 2: Python Built-in Server (Recommended)
 ```bash
 # Inside the project folder
-python -m http.server 8080
+python -m http.server 5500 --bind 127.0.0.1
 ```
-Then open `http://localhost:8080` in your browser.
+Then open `http://localhost:5500` in your browser.
 
-### Option 2: Node.js (`npx serve`)
+### Option 3: Node.js (`npx serve`)
 ```bash
-npx serve . -p 8080
+npx serve . -p 5500
 ```
-Then open `http://localhost:8080`.
+Then open `http://localhost:5500`.
 
-### Option 3: VS Code Live Server
+### Option 4: VS Code Live Server
 Right-click `index.html` → **Open with Live Server**.
 
 ---

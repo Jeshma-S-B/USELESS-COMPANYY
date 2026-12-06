@@ -1,0 +1,10 @@
+{
+  "name": "wmuc-useless-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "W.M.U.C. — The World's Most Useless Company static landing site",
+  "scripts": {
+    "dev": "node -e \"const {spawn,exec}=require('child_process');const url='http://localhost:5500';const p=spawn('python',['-m','http.server','5500','--bind','127.0.0.1'],{stdio:'inherit'});console.log('Opening '+url);exec(process.platform==='win32'?'start '+url:process.platform==='darwin'?'open '+url:'xdg-open '+url);p.on('exit',c=>process.exit(c));\"",
+    "start": "python -m http.server 5500 --bind 127.0.0.1"
+  }
+}

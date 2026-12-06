@@ -1374,6 +1374,10 @@
     } else {
       clone.innerHTML = '<div class="photo-placeholder">Photo coming soon (it\'s useless anyway)</div>';
     }
+    const qOverlay = sourceEl.querySelector('.mystery-q-overlay');
+    if (qOverlay) {
+      clone.appendChild(qOverlay.cloneNode(true));
+    }
 
     document.body.appendChild(clone);
 
